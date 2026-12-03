@@ -128,34 +128,41 @@ checkIn.addEventListener('change', () => {
 });
 availabilityForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
     if (!checkIn.value || !checkOut.value) {
         showAvailabilityMessage(
             'Please select check-in and check-out dates.',
-            false
+            'error'
         );
         return;
     }
     if (checkOut.value <= checkIn.value) {
         showAvailabilityMessage(
             'Check-out must be after check-in.',
-            false
+            'error'
         );
         return;
     }
     showAvailabilityMessage(
-        `${rooms.value} available for ${guests.value}.`,
-        true
+        'Demo only: No actual room availability has been checked.',
+        'info'
     );
 });
-function showAvailabilityMessage(message, success) {
+function showAvailabilityMessage(message, status) {
     availabilityMessage.textContent = message;
     availabilityMessage.classList.remove(
         'hidden',
         'text-red-500',
-        'text-green-600'
+        'text-green-600',
+        'text-blue-600'
     );
+    const messageColor = {
+        error: 'text-red-500',
+        success: 'text-green-600',
+        info: 'text-blue-600'
+    };
     availabilityMessage.classList.add(
-        success ? 'text-green-600' : 'text-red-500'
+        messageColor[status] || messageColor.error
     );
 }
 //  Counters
