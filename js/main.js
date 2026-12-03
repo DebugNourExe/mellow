@@ -277,17 +277,15 @@ if (newsletterForm) {
         if (!isValid) {
             return;
         }
-        // Temporary success message (EmailJS not connected yet)
-        newsletterMessage.textContent =
-            `Thank you, ${firstName} ${lastName}! Your information is valid.`;
-        newsletterMessage.classList.remove("hidden", "text-red-500");
-        newsletterMessage.classList.add("text-green-600");
-        // Clear all fields
-        newsletterForm.reset();
-        console.log("Newsletter validation successful!");
-        setTimeout(() => {
-            newsletterMessage.classList.add("hidden");
-        }, 5000);
+       // Demo message (No subscription service connected)
+      newsletterMessage.textContent =
+          "Demo only: Your information is valid. No subscription was created.";
+      newsletterMessage.classList.remove(
+          "hidden",
+          "text-red-500",
+          "text-green-600"
+      );
+      newsletterMessage.classList.add("text-blue-600");
     });
 }
 //  Copyright Year
