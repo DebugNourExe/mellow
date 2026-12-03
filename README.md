@@ -8,7 +8,7 @@ A modern and responsive hotel website interface implemented from an existing Fig
 
 ## Preview
 
-Coming soon.
+![Mellow Hotel Preview](assets/images/mellow-preview.png)
 
 ## Features
 
